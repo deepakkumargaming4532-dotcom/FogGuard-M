@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { Truck, ShieldCheck, AlertTriangle, Radar } from 'lucide-react';
-import { useMine } from '../context/MineContext';
+import { useMine } from './src/context/MineContext';
 
 export const VehicleSafetyStats: React.FC = () => {
   const { dumpers, nearestPair } = useMine();
