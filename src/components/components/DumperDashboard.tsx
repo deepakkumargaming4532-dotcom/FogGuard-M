@@ -14,8 +14,8 @@ import {
   Fuel,
   BatteryCharging,
 } from 'lucide-react';
-import { useMine } from '../context/MineContext';
-import { STATIC_OBSTACLES } from '../data/mockData';
+import { useMine } from '../../context/MineContext';
+import { STATIC_OBSTACLES } from '../../data/mockData';
 
 export const DumperDashboard: React.FC = () => {
   const {
