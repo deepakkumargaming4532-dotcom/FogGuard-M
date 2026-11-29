@@ -5,8 +5,8 @@
 
 import React from 'react';
 import { Truck, ArrowRight } from 'lucide-react';
-import { useMine } from '../context/MineContext';
-import { Dumper } from '../types';
+import { useMine } from '../../context/MineContext';
+import { Dumper } from '../../types';
 
 interface FleetListProps {
   onSelectDumper: (id: string) => void;
