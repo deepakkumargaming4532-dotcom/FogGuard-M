@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { Cpu, Radio, Navigation, Eye, CheckCircle2 } from 'lucide-react';
-import { useMine } from '../context/MineContext';
+import { useMine } from '../../context/MineContext';
 
 export const SystemStatus: React.FC = () => {
   const { dumpers } = useMine();
