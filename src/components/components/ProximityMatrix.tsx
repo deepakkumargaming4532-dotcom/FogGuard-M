@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { Radar, ShieldAlert, CheckCircle2 } from 'lucide-react';
-import { useMine } from '../context/MineContext';
+import { useMine } from '../../context/MineContext';
 
 export const ProximityMatrix: React.FC = () => {
   const { nearestPair, dumpers } = useMine();
