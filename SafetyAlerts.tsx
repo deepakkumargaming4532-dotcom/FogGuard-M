@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { AlertTriangle, AlertOctagon, Check } from 'lucide-react';
-import { useMine } from '../context/MineContext';
+import { useMine } from './src/context/MineContext';
 
 export const SafetyAlerts: React.FC = () => {
   const { alerts, dismissAlert } = useMine();
