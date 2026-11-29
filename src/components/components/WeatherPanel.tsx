@@ -5,8 +5,7 @@
 
 import React from 'react';
 import { CloudFog, Eye, Thermometer } from 'lucide-react';
-import { useMine } from '../context/MineContext';
-
+import { useMine } from '../../context/MineContext';
 export const WeatherPanel: React.FC = () => {
   const { weather, setFogLevel } = useMine();
 
