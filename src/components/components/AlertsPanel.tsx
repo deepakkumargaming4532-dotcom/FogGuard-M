@@ -5,8 +5,8 @@
 
 import React from 'react';
 import { Bell, AlertTriangle, AlertOctagon, Check } from 'lucide-react';
-import { useMine } from '../context/MineContext';
-import { AlertSeverity } from '../types';
+import { useMine } from '../../context/MineContext';
+import { Alert } from '../../types';
 
 export const AlertsPanel: React.FC = () => {
   const { alerts, dismissAlert } = useMine();
