@@ -44,8 +44,8 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
       targetDumperId: 'D02',
       distanceMeters: 19.2,
       severity: 'WARNING',
-      message: 'Close haul-ramp convergence detected between D01 and D02.',
-      timestamp: '08:44:15 AM',
+      message: 'Proximity Warning: Convergence detected between D01 and D02.',
+      timestamp: '08:44 AM',
     },
     {
       id: 'alert-init-2',
@@ -53,8 +53,8 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
       targetDumperId: 'ALL',
       distanceMeters: 45,
       severity: 'CRITICAL',
-      message: 'DENSE FOG ALERT: Pit visibility below 50m. FogGuard Radar & Proximity Assist Active.',
-      timestamp: '08:43:00 AM',
+      message: 'Dense Fog Alert: Visibility below 50m. FogGuard Radar Active.',
+      timestamp: '08:43 AM',
     },
   ]);
   const [isSimulating, setIsSimulating] = useState<boolean>(true);
@@ -104,7 +104,7 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
       fogLevel: level,
       visibilityMeters: visibility,
       ambientLightLux: lux,
-      lastUpdated: new Date().toLocaleTimeString(),
+      lastUpdated: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }));
 
     if (level === 'DENSE_FOG') {
@@ -114,14 +114,13 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
         targetDumperId: 'FLEET',
         distanceMeters: visibility,
         severity: 'CRITICAL',
-        message: 'Dense fog alert! Visibility dropped to 45m. Radar safety margin increased.',
-        timestamp: new Date().toLocaleTimeString(),
+        message: 'Dense fog alert: Visibility dropped to 45m. Safety margins increased.',
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setAlerts((prev) => [fogAlert, ...prev.slice(0, 19)]);
     }
   }, []);
 
-  // Dismiss an alert
   const dismissAlert = useCallback((id: string) => {
     setAlerts((prev) => prev.filter((a) => a.id !== id));
   }, []);
@@ -166,8 +165,8 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
       targetDumperId: 'D02',
       distanceMeters: 11.5,
       severity: 'CRITICAL',
-      message: 'CRITICAL COLLISION IMMINENT: D01 & D02 distance 11.5m! Automatic braking triggered.',
-      timestamp: new Date().toLocaleTimeString(),
+      message: 'Critical Collision Risk: D01 & D02 distance 11.5m. Automatic braking active.',
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
     setAlerts((prev) => [emergencyAlert, ...prev.slice(0, 19)]);
   }, []);
@@ -183,27 +182,24 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const interval = setInterval(() => {
       setDumpers((prevDumpers) => {
-        // Move active dumpers along simulated haul patterns
         const updated = prevDumpers.map((dumper) => {
           if (dumper.status === 'IDLE' || dumper.speed === 0) {
             return dumper;
           }
 
-          // Gentle movement delta based on heading
           const rad = (dumper.heading * Math.PI) / 180;
           const stepSize = (dumper.speed / 100) * 0.35;
           let newX = dumper.x + Math.cos(rad) * stepSize;
           let newY = dumper.y + Math.sin(rad) * stepSize;
           let newHeading = dumper.heading;
 
-          // Boundary bouncing / turn-around in pit sector (10% to 90%)
-          if (newX < 12 || newX > 88) {
+          if (newX < 14 || newX > 86) {
             newHeading = (180 - newHeading + 360) % 360;
-            newX = Math.max(12, Math.min(88, newX));
+            newX = Math.max(14, Math.min(86, newX));
           }
-          if (newY < 15 || newY > 85) {
+          if (newY < 18 || newY > 82) {
             newHeading = (360 - newHeading) % 360;
-            newY = Math.max(15, Math.min(85, newY));
+            newY = Math.max(18, Math.min(82, newY));
           }
 
           return {
@@ -217,7 +213,6 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Check pairwise distances and update proximity statuses
         for (let i = 0; i < updated.length; i++) {
           let closestOtherDist = Infinity;
-          let closestOtherId = '';
 
           for (let j = 0; j < updated.length; j++) {
             if (i === j) continue;
@@ -226,14 +221,11 @@ export const MineProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const distMeters = Math.hypot(dx, dy) * MAP_SCALE_METERS;
             if (distMeters < closestOtherDist) {
               closestOtherDist = distMeters;
-              closestOtherId = updated[j].id;
             }
           }
 
-          // Update ultrasonic front distance simulation
           updated[i].ultrasonicFrontDistance = Math.round(closestOtherDist * 10) / 10;
 
-          // Update dumper status based on proximity
           if (closestOtherDist < CRITICAL_DISTANCE_METERS) {
             updated[i].status = 'HAZARD';
           } else if (closestOtherDist < WARNING_DISTANCE_METERS) {
