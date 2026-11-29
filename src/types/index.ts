@@ -20,8 +20,8 @@ export interface Dumper {
   operator: string;
   fuelPercent: number;
   batteryPercent: number;
-  assignedZone: string; // e.g. "Haul Road A", "Crusher 1", "Pit Bench 3"
-  ultrasonicFrontDistance: number; // In meters (simulated sensor reading)
+  assignedZone: string; // e.g. "Haul Ramp North", "Primary Crusher", "Pit Bench 4"
+  ultrasonicFrontDistance: number; // In meters
   ultrasonicRearDistance: number; // In meters
 }
 
@@ -49,8 +49,8 @@ export interface WeatherData {
 export interface RadarBlip {
   id: string;
   label: string;
-  distanceMeters: number; // Distance from selected dumper
-  angleDegrees: number; // 0 is straight ahead, 90 right, 180 rear, 270 left
+  distanceMeters: number;
+  angleDegrees: number;
   type: 'VEHICLE' | 'OBSTACLE' | 'PERSONNEL';
   relativeSpeedKmh: number;
 }
