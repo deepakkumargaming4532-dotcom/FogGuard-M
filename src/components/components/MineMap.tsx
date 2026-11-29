@@ -6,8 +6,8 @@
 
 import React from 'react';
 import { Layers, Compass } from 'lucide-react';
-import { useMine } from '../context/MineContext';
-import { Dumper } from '../types';
+import { useMine } from '../../context/MineContext';
+import { Dumper } from '../../types';
 
 interface MineMapProps {
   onSelectDumper?: (id: string) => void;
