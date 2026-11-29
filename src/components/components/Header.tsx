@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ShieldAlert, Play, Pause, AlertTriangle, RotateCcw, Volume2, VolumeX, Radio, HardHat, Compass } from 'lucide-react';
-import { useMine } from '../context/MineContext';
+import { useMine } from '../../context/MineContext';
 
 interface HeaderProps {
   activeTab: 'control' | 'dumper';
