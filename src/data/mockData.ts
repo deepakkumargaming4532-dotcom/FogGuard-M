@@ -1,5 +1,5 @@
 // FogGuard-M Simulated Data
-// All telemetry is simulated for demonstration at the NIT Jamshedpur Robotics Competition.
+// Telemetry and mine coordinates for NIT Jamshedpur Robotics Competition.
 // Clearly labeled as SIMULATED DATA.
 
 import { Dumper, WeatherData } from '../types';
@@ -16,7 +16,7 @@ export const INITIAL_DUMPERS: Dumper[] = [
     payloadTons: 94.5,
     maxCapacityTons: 100,
     status: 'ACTIVE',
-    operator: 'R. Sharma (Demo)',
+    operator: 'R. Sharma',
     fuelPercent: 78,
     batteryPercent: 92,
     assignedZone: 'Haul Ramp North',
@@ -33,12 +33,12 @@ export const INITIAL_DUMPERS: Dumper[] = [
     loadStatus: 'EMPTY',
     payloadTons: 0,
     maxCapacityTons: 100,
-    status: 'WARNING', // Close to D01 to demonstrate proximity warning
-    operator: 'A. Verma (Demo)',
+    status: 'WARNING', // Proximity warning demonstration
+    operator: 'A. Verma',
     fuelPercent: 64,
     batteryPercent: 88,
     assignedZone: 'Haul Ramp North',
-    ultrasonicFrontDistance: 19.2, // Proximity warning threshold trigger!
+    ultrasonicFrontDistance: 19.2,
     ultrasonicRearDistance: 50.0,
   },
   {
@@ -52,7 +52,7 @@ export const INITIAL_DUMPERS: Dumper[] = [
     payloadTons: 98.2,
     maxCapacityTons: 100,
     status: 'ACTIVE',
-    operator: 'M. Kisku (Demo)',
+    operator: 'M. Kisku',
     fuelPercent: 82,
     batteryPercent: 95,
     assignedZone: 'Primary Crusher Hopper',
@@ -70,7 +70,7 @@ export const INITIAL_DUMPERS: Dumper[] = [
     payloadTons: 0,
     maxCapacityTons: 100,
     status: 'ACTIVE',
-    operator: 'S. Soren (Demo)',
+    operator: 'S. Soren',
     fuelPercent: 51,
     batteryPercent: 81,
     assignedZone: 'Waste Dump Yard Bench 2',
@@ -88,7 +88,7 @@ export const INITIAL_DUMPERS: Dumper[] = [
     payloadTons: 0,
     maxCapacityTons: 100,
     status: 'IDLE',
-    operator: 'K. Mahato (Demo)',
+    operator: 'K. Mahato',
     fuelPercent: 43,
     batteryPercent: 76,
     assignedZone: 'Heavy Equipment Workshop',
@@ -106,7 +106,7 @@ export const INITIAL_DUMPERS: Dumper[] = [
     payloadTons: 91.8,
     maxCapacityTons: 100,
     status: 'ACTIVE',
-    operator: 'P. Murmu (Demo)',
+    operator: 'P. Murmu',
     fuelPercent: 89,
     batteryPercent: 97,
     assignedZone: 'Open Cast Pit Bench 4',
@@ -120,10 +120,10 @@ export const INITIAL_WEATHER: WeatherData = {
   humidityPercent: 88,
   visibilityMeters: 45, // Heavy fog condition demonstrating FogGuard need
   fogLevel: 'DENSE_FOG',
-  ambientLightLux: 120, // Low visibility / dawn
+  ambientLightLux: 120,
   windSpeedKmh: 7.2,
   barometricPressureHpa: 1012,
-  lastUpdated: '08:45:00 AM',
+  lastUpdated: '08:45 AM',
 };
 
 export const MINE_ZONES = [
